@@ -2,7 +2,7 @@
 type: memory
 status: active
 created: 2026-11-09
-updated: 2026-11-27
+updated: 2026-11-29
 tags: [memory, log]
 ---
 # Changelog
@@ -10,6 +10,7 @@ tags: [memory, log]
 Newest first. One line per event: what changed, and a link.
 
 ## 2026-11
+- **2026-11-29** Motion ad portfolio: first piece, the Onyx ad (21.4 s, vertical 1080 x 1920, no voice, Onyx types his real site lines; real site screens; music and effects made in code, -16 LUFS), made with the motion-graphics-films skill. Plan: https://claude.ai/artifact/BAaN89sdTrGTz4ijteeZX7. Gigi chose a generated music track (Higgsfield, 3.49 credits) over the coded one. Stage source kept as a skill example in `60 Resources/Skills/motion-graphics-films/examples/onyx-ad/`. [[Motion graphics films skill]]
 - **2026-11-27** New skill "motion-graphics-films" (studio-quality motion graphics films in code: concept, studio rules, camera, type, voice, music, render, delivery) with a reference kit, at Gigi's request. Waiting for Gigi to save it. [[Motion graphics films skill]]
 - **2026-11-27** gigiberidze.com PR #21 merged on Gigi's OK (`ecb0804`): Onyx 2. A confident voice with the label "Onyx · Gigi's AI", the any-digital-product facts, a line in every section, a show engine (scroll, ring, point, tabs, a six-stop home tour) and chat answers that can move the page through allow-listed markers. Checked on the preview with the free model; `no_key` on the live site says the Worker still does not see the Claude secret. [[gigiberidze.com]], [[ADR-0038 Onyx hosts the site in a confident voice and moves it only from allow-listed actions]]
 - **2026-11-26** Lead 2: pitch film v5 delivered to Gigi for review (92 s, 16:9, full HD, with voice, music and code-made sound effects). Built on Gigi's own script (people avoid calling; three offers: site, SEO and GEO, MCP server) in the agency's airport look. Picture rendered in a cloud session; voice and music came over as one checked archive that Gigi dropped into the thread. Not sent to the lead. [[Client acquisition]], [[Make a coded pitch film with voice and music]]
