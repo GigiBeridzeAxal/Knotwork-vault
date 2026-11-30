@@ -10,6 +10,7 @@ tags: [memory, log]
 Newest first. One line per event: what changed, and a link.
 
 ## 2026-12
+- **2026-12-01** PvP Record Book: Gigi named the champions of the three one-on-one seasons; the seasons archive (champion cards and the champion's path in each bracket), the home page and the duo profile now show them. Screens delivered. [[PvP Record Book]]
 - **2026-12-01** PvP Record Book: site round 2 on Gigi's feedback. Cards first: the home page shows the next card with all its battles, ticket prices, a QR code and a redirect page to the ticket seller; the old seasons move to an archive page with who won; the record book counts only card battles with the league's own ranks, and the made-up ratings are gone. Checked at desktop and phone width; screens delivered for review. [[PvP Record Book]], [[ADR-0040 PvP record book counts only card battles]]
 - **2026-12-01** PvP Record Book: Gigi picked the cinematic night design; five site pages built in it (home, battle, season, duo profile, record book) with one shared style sheet, checked at desktop and phone width. Private files, marked as a concept; screens delivered for review. [[PvP Record Book]]
 
