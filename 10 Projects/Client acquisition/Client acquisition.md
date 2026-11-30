@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-11-15
-updated: 2026-11-25
+updated: 2026-12-01
 tags: [project, business, clients]
 url: https://claude.ai/artifact/CFQBSduzK7XqgQpADcr1wq
 ---
@@ -120,6 +120,9 @@ Gigi set the positioning: an agent developer with long programming experience wh
 - [ ] Gigi: OK the Freelance Lead Desk plan, and choose for Upwork: Gigi opens jobs and Claude drafts, or Claude scans too while Gigi is at the laptop
 
 - [ ] Gigi: OK or change the lead 2 site design (private canvas, linked from the project thread); a demo site is built only after that
+
+## Proven models to copy (2026-12-01)
+Research on business models others already proved with real revenue, ranked for Gigi (low cost, works from home country, local + US clients). Order: 1 website renewal + monthly care plan, 2 AI review-reply agent, 3 AI front desk for missed calls (text-back first), 4 AI motion/video ad studio, 5 productized subscription (Designjoy model), 6 booking system for tour operators, 7 white-label CRM (needs ~$297/mo, later). Main lesson: add a **monthly fee** to every website sale; 1 to 3 sell to the same businesses with one outreach message. Page is private, linked from the project thread. Waiting for Gigi's pick.
 
 ## Related
 - [[gigiberidze.com]], [[Rouse]], [[Knotwork]], [[About Gigi]]
