@@ -2,12 +2,15 @@
 type: memory
 status: active
 created: 2026-11-09
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [memory, log]
 ---
 # Changelog
 
 Newest first. One line per event: what changed, and a link.
+
+## 2026-12
+- **2026-12-01** PvP Record Book: Gigi picked the cinematic night design; five site pages built in it (home, battle, season, duo profile, record book) with one shared style sheet, checked at desktop and phone width. Private files, marked as a concept; screens delivered for review. [[PvP Record Book]]
 
 ## 2026-11
 - **2026-11-30** PvP Record Book: three site design directions (orange poster, cinematic night, editorial magazine) for event cards, the season bracket and the record book, in the league's own poster style. Private files, marked as a concept; waiting for Gigi's pick. [[PvP Record Book]]

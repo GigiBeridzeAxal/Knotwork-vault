@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [project, pvp, agent, youtube]
 ---
 # PvP Record Book
@@ -22,4 +22,5 @@ Reads who won each battle of a rap battle league that publishes its battles on Y
 - Known gap: some older videos only have YouTube's English auto-captions over local-language speech, which are useless. Options under discussion: a speech-to-text fallback service, a small always-on box at home, or Gigi entering old results by hand.
 
 ## Site design
-- 2026-11-30: three design directions for the league's site (event cards, season bracket, record book, latest battles) in the league's own poster style. Kept as private files, marked as a concept; waiting for Gigi's pick.
+- 2026-11-30: three design directions for the league's site (event cards, season bracket, record book, latest battles) in the league's own poster style. Kept as private files, marked as a concept.
+- Gigi picked the cinematic night look. 2026-12-01: five pages built in it as private files: home, battle page (face-off, judges' scorecard, verse timestamps, road to the final, a spoiler-free switch), season page (bracket, all battles, standings), duo profile (record, rating chart, solo records) and the record book (duo and solo tabs, how ratings work, battles waiting for a check). One shared style sheet; screens at desktop and phone width delivered for review.
