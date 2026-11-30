@@ -2,7 +2,7 @@
 type: memory
 status: active
 created: 2026-11-09
-updated: 2026-11-27
+updated: 2026-12-01
 tags: [memory, questions]
 ---
 # Open questions
@@ -31,3 +31,5 @@ tags: [memory, questions]
 - [ ] One rate-limiting rule on the gigiberidze.com zone for the paths that run a Worker (all demos and apps share the free plan's 100,000 Worker requests a day, and every limiter today sits inside a Worker)? It is a Cloudflare dashboard setting and needs Gigi's OK. [[ADR-0036 Travellers follow a booking with a code, not an account]]
 - [ ] Onyx on Claude (PR #19 merged 2026-11-26): checked 2026-11-26, the live chat answers `engine: workers-ai` with the header `X-Onyx-Claude: no_key`, so the Worker does not see a secret named `ANTHROPIC_API_KEY`. Gigi to add it as type Secret with that exact name (a Text variable is removed by every deploy), and to set the Anthropic console credit (prepaid, auto-reload off, spend limit). Then a live test and the real cost per answer. [[ADR-0037 Onyx answers first with Claude Haiku 5.5, paid per use]]
 - [ ] Onyx 2 (PR #21 merged 2026-11-27): Gigi's proofread of the Georgian lines and tour captions; Gigi's OK on the branding and motion graphics wording; a try on a real iPhone, Safari, Firefox and a screen reader; whether Claude Haiku writes the move marker reliably. [[ADR-0038 Onyx hosts the site in a confident voice and moves it only from allow-listed actions]]
+- [ ] PvP: does the next card have three battles (as its poster and ticket page list) or six? [[PvP Record Book]]
+- [ ] PvP: who won the three one-on-one season finals? The site says "to confirm" until Gigi says or the votes are read from the videos. [[PvP Record Book]]
