@@ -1,0 +1,96 @@
+/* Onyx ad, 16:9 opening. Static styles only: every moving value is set by seek(t) in open.js.
+   Colours, Onyx's shapes and the speech card are gigiberidze.com's own (globals.css, panel.css). */
+@font-face { font-family: Bricolage; font-weight: 800; src: url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/manrope-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/manrope-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: JBMono; font-weight: 700; src: url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: FilmEmoji; src: url(assets/emoji-subset.ttf) format('truetype'); }
+
+:root {
+  --paper: #05070c; --surface: #0e131d; --ink: #eef2f9; --sky: #9db9e8; --muted: #8f9bb2; --chip: #b9c6de;
+  --line3: #2c3547; --onyx: #000; --onyx-lit: #22262f;
+  --light: color-mix(in srgb, var(--sky) 72%, var(--ink));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--paper); }
+body { font-family: Manrope, FilmEmoji, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--paper); }
+.layer { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+canvas.layer { display: block; }
+.a { position: absolute; left: 0; top: 0; }
+
+/* ---------- background: paper with two soft patches of his light ---------- */
+#bg { overflow: hidden; }
+.patch { position: absolute; left: 0; top: 0; border-radius: 50%; }
+#p1 { width: 1300px; height: 1300px; background: radial-gradient(closest-side, rgba(157,185,232,.15), rgba(157,185,232,0)); }
+#p2 { width: 1000px; height: 1000px; background: radial-gradient(closest-side, rgba(11,31,68,.45), rgba(11,31,68,0)); }
+
+/* ---------- world (camera space) ---------- */
+#world { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+#spill { position: absolute; left: 0; top: 0; width: 1000px; height: 1000px; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(197,213,240,.22), rgba(197,213,240,.07) 55%, rgba(197,213,240,0)); }
+
+/* ---------- Onyx (globals.css .onyx, drawn from numbers) ---------- */
+.ox { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.ox-floor { position: absolute; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(157,185,232,.42), rgba(157,185,232,.10) 55%, rgba(157,185,232,0)); }
+.ox-body { position: absolute; left: 0; top: 0; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 120% at 28% 18%, var(--onyx-lit) 0%, color-mix(in srgb, var(--onyx-lit) 25%, var(--onyx)) 46%, var(--onyx) 100%); }
+.ox-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-size: 300% 100%;
+  background-image: linear-gradient(115deg, transparent 43%, rgba(214,225,244,.17) 50%, transparent 57%); }
+.ox-eyes { display: flex; align-items: center; position: relative; }
+.ox-eye { display: block; background: var(--ink); }
+.pulse { position: absolute; left: 0; top: 0; border-radius: 50%; border: 2px solid var(--light); }
+
+/* ---------- the phone, held on the left: see-through glass and a line hand in his grey light ---------- */
+.phoneG { position: absolute; left: 0; top: 0; width: 196px; height: 406px; transform-origin: 98px 203px; }
+.phone { position: absolute; inset: 0; border-radius: 32px; background: rgba(14,19,29,.35);
+  border: 2px solid rgba(205,218,240,.55); box-shadow: 0 0 0 1px rgba(205,218,240,.12) inset, 0 0 40px rgba(157,185,232,.2); }
+.screen { position: absolute; left: 8px; top: 8px; width: 180px; height: 390px; border-radius: 25px; overflow: hidden; background: #000; }
+.screen img { position: absolute; left: 0; top: 0; width: 180px; height: 389.54px; display: block; }
+.glass { position: absolute; inset: 0; border-radius: 25px; background: linear-gradient(115deg, rgba(255,255,255,.10), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 65%, rgba(255,255,255,.05)); }
+.notch { position: absolute; left: 70px; top: 16px; width: 56px; height: 14px; border-radius: 8px; background: rgba(0,0,0,.6); }
+svg.hand { position: absolute; left: -140px; top: -120px; width: 520px; height: 900px; overflow: visible; }
+.hand path, .hand rect { fill: #0b1019; stroke: rgba(214,225,244,.80); stroke-width: 2.4; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(157,185,232,.55)); }
+.hand .nail { fill: #121927; stroke: rgba(214,225,244,.55); stroke-width: 1.6; filter: none; }
+.hand .fillonly { stroke: none; filter: none; }
+.hand .lineonly { fill: none; }
+.hand .crease { fill: none; stroke: rgba(214,225,244,.40); stroke-width: 1.6; filter: none; }
+
+/* ---------- his speech card (globals.css .onyx-say), built in front of you ---------- */
+.card { position: absolute; left: 0; top: 0; width: max-content; min-width: 220px; max-width: 312px; padding: 16px 20px 20px;
+  font-family: Manrope, FilmEmoji, sans-serif; font-size: 17px; line-height: 1.55; text-align: left; color: var(--ink); transform-origin: 0 0; }
+.card-bg { position: absolute; inset: 0; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--sky) 60%, var(--line3));
+  background:
+    radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 65%),
+    linear-gradient(170deg, color-mix(in srgb, var(--sky) 12%, var(--surface)), var(--surface) 75%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 14%, transparent), 0 24px 64px -16px color-mix(in srgb, var(--sky) 55%, transparent), 0 16px 32px -14px #000; }
+.card-tail { position: absolute; bottom: -9px; width: 16px; height: 16px; right: var(--tail, 24px);
+  border-right: 1px solid color-mix(in srgb, var(--sky) 60%, var(--line3)); border-bottom: 1px solid color-mix(in srgb, var(--sky) 60%, var(--line3));
+  border-bottom-right-radius: 4px; background: var(--surface); rotate: 45deg; }
+svg.card-draw { position: absolute; left: 0; top: 0; overflow: visible; }
+svg.card-draw rect { fill: none; stroke: var(--light); stroke-width: 2; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--light) 70%, transparent)); }
+.card-pulse { position: absolute; inset: 0; border-radius: 20px; outline: 4px solid var(--light); }
+.card-in { position: relative; }
+.say-name { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--sky); font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; line-height: 16px; text-transform: uppercase; }
+.say-name::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--sky); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--sky) 70%, transparent); }
+.say-name span { padding: 0 6px; border: 1px solid color-mix(in srgb, var(--sky) 50%, transparent); border-radius: 999px; font-size: 11px; letter-spacing: .06em; }
+.say-text { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.say-rest { visibility: hidden; }
+.say-caret { position: relative; }
+.say-caret::after { content: ""; position: absolute; top: .1em; bottom: .05em; left: 1px; width: 2px; border-radius: 2px; background: var(--sky); box-shadow: 0 0 8px var(--sky); }
+.say-caret.off::after { opacity: 0; }
+.say-emoji { display: inline-block; font-family: FilmEmoji; }
+
+/* ---------- screen-space UI: pill, lids, grain ---------- */
+#pill { position: absolute; right: 28px; top: 26px; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px 0 14px;
+  border-radius: 999px; border: 1.5px solid var(--line3); background: rgba(14,19,29,.82);
+  font: 700 15px/1 JBMono; letter-spacing: .1em; color: var(--chip); text-transform: uppercase; white-space: nowrap; }
+#pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 8px 1px rgba(157,185,232,.7); }
+.lid { position: absolute; left: -40px; width: 1360px; height: 420px; background: #000; }
+#lidT { top: 0; border-radius: 0 0 50% 50% / 0 0 90px 90px; }
+#lidB { top: 0; border-radius: 50% 50% 0 0 / 90px 90px 0 0; }
+#seam { position: absolute; left: 0; top: 359px; width: 1280px; height: 2px; background: var(--light); box-shadow: 0 0 18px 4px rgba(157,185,232,.55); }
+#grain { opacity: .022; pointer-events: none; }

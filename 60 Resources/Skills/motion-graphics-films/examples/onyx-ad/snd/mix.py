@@ -4,7 +4,7 @@ import sys, json, wave, subprocess, re, argparse
 import numpy as np
 SR = 48000
 a = argparse.ArgumentParser(); [a.add_argument(k) for k in ('cues', 'music', 'sfx', 'out')]
-a.add_argument('--music-db', type=float, default=-3); a.add_argument('--sfx-db', type=float, default=0); A = a.parse_args()
+a.add_argument('--music-db', type=float, default=-3); a.add_argument('--lufs', type=float, default=-16); a.add_argument('--sfx-db', type=float, default=0); A = a.parse_args()
 def rd(p):
     with wave.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2) / 32768
 C = json.load(open(A.cues)); n = int(round(C['len'] * SR))
@@ -33,10 +33,10 @@ def limit(y, ceil_db):  # look-ahead limiter: gain per 2.5 ms block, smoothed ov
     g = np.interp(np.arange(n), np.arange(m) * B + B / 2, rel)
     return np.clip(y * g[:, None], -c, c)
 tmp = A.out.replace('.wav', '-pre.wav'); write(tmp, x / max(1, np.abs(x).max())); I0, tp0 = loud(tmp)
-y = x * 10 ** ((-16 - I0) / 20)
+y = x * 10 ** ((A.lufs - I0) / 20)
 for it in range(3):
     z = limit(y, -2.6); write(A.out, z); I, tp = loud(A.out)
     print(f'pass {it + 1}: {I:.2f} LUFS, true peak {tp:.2f} dBFS')
-    if abs(I + 16) < 0.15 and tp <= -1.5: break
-    y = y * 10 ** ((-16 - I) / 20)
+    if abs(I - A.lufs) < 0.15 and tp <= -1.5: break
+    y = y * 10 ** ((A.lufs - I) / 20)
 print(f'premaster {I0:.2f} LUFS / TP {tp0:.2f}  ->  {I:.2f} LUFS / TP {tp:.2f}')

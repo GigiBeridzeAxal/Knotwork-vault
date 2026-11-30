@@ -107,11 +107,17 @@ def wobble(d, r):  # dizzy: a soft tone that sags and wobbles
     t = tt(d); u = t/d; f = 520*2**(-1.1*u)*(1+.06*np.sin(2*np.pi*(5+3*u)*t))
     x = (sine(f)+.3*sine(2*f)+.1*sine(3*f))*np.sin(np.pi*np.minimum(1, u*1.3))**1.5*(1-u)**.6
     return pan(fade(x, .02, .05), .5*np.sin(2*np.pi*1.4*t))
+def hum(d, r):  # the dark before he wakes: a low, soft drone that breathes and fades
+    t = tt(d); u = t/d; f = np.full(len(t), 55.0)*(1+.004*np.sin(2*np.pi*.7*t))
+    x = .6*sine(f)+.35*sine(2*f)+.12*sine(3.01*f)
+    air = .25*nrm(filt(r.standard_normal(len(t)), 120, 700))
+    env = np.minimum(1, u/.18)*(1-u)**1.4*(1+.15*np.sin(2*np.pi*.9*t))
+    return pan(fade((x+air)*env, .05, .1), .15*np.sin(2*np.pi*.3*t))
 FX = {'whoosh': (whoosh, .4, -11), 'whooshBig': (lambda d, r: whoosh(d, r, True), .6, -8),
       'riser': (riser, .8, -11), 'slam': (slam, .3, -8), 'sub': (sub, .6, -11),
       'pop': (pop, .07, -17), 'tap': (tap, .05, -17), 'type': (typing, 1.0, -24),
       'swish': (swish, .25, -15), 'ding': (ding, .9, -11), 'flap': (flap, .8, -19),
-      'boop': (boop, .16, -13), 'glint': (glint, .3, -19), 'wobble': (wobble, 1.0, -17)}
+      'boop': (boop, .16, -13), 'glint': (glint, .3, -19), 'wobble': (wobble, 1.0, -17), 'hum': (hum, 2.0, -16)}
 PITCHED = {'boop', 'pop'}
 
 def render(name, d, gain, seed, p=0):

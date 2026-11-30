@@ -2,7 +2,7 @@
 type: memory
 status: active
 created: 2026-11-09
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [memory, log]
 ---
 # Changelog
@@ -10,6 +10,7 @@ tags: [memory, log]
 Newest first. One line per event: what changed, and a link.
 
 ## 2026-11
+- **2026-11-30** Onyx ad moves to 16:9 (1920 x 1080, Gigi: "video format, not Instagram"). Gigi's own new opening scene, plan https://claude.ai/artifact/FDGvAqm1D4Kse6fdfKDuSR: black screen zooms out into Onyx, slow blink, a see-through glass hand scrolls the real home page on a small phone on the left, he gets excited, types a real greeting, throws it onto the phone and jumps in after it. Built on its own stage (`60 Resources/Skills/motion-graphics-films/examples/onyx-ad/stage16/`); 9.8 s clip with effects (no music yet) delivered for review. Later scenes still to be reframed for 16:9.
 - **2026-11-29** Motion ad portfolio: first piece, the Onyx ad (21.4 s, vertical 1080 x 1920, no voice, Onyx types his real site lines; real site screens; music and effects made in code, -16 LUFS), made with the motion-graphics-films skill. Plan: https://claude.ai/artifact/BAaN89sdTrGTz4ijteeZX7. Gigi chose a generated music track (Higgsfield, 3.49 credits) over the coded one; it was fitted to the cuts (its stop lands on the end card), and the film was rendered and mixed in the Higgsfield sandbox and delivered there for Gigi's review. Stage source kept as a skill example in `60 Resources/Skills/motion-graphics-films/examples/onyx-ad/`. [[Motion graphics films skill]]
 - **2026-11-27** New skill "motion-graphics-films" (studio-quality motion graphics films in code: concept, studio rules, camera, type, voice, music, render, delivery) with a reference kit, at Gigi's request. Waiting for Gigi to save it. [[Motion graphics films skill]]
 - **2026-11-27** gigiberidze.com PR #21 merged on Gigi's OK (`ecb0804`): Onyx 2. A confident voice with the label "Onyx · Gigi's AI", the any-digital-product facts, a line in every section, a show engine (scroll, ring, point, tabs, a six-stop home tour) and chat answers that can move the page through allow-listed markers. Checked on the preview with the free model; `no_key` on the live site says the Worker still does not see the Claude secret. [[gigiberidze.com]], [[ADR-0038 Onyx hosts the site in a confident voice and moves it only from allow-listed actions]]
