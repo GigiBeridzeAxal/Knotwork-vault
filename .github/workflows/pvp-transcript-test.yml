@@ -1,0 +1,38 @@
+name: PvP transcript test
+on:
+  push:
+    branches: [claude/project-thread-fjyko6]
+    paths: [.github/workflows/pvp-transcript-test.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VIDEO: Fm938Hffv_c
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yt-dlp youtube-transcript-api
+      - name: yt-dlp auto captions (Georgian)
+        continue-on-error: true
+        run: |
+          yt-dlp --skip-download --write-auto-subs --sub-langs ka --sub-format json3 -o "subs" "https://www.youtube.com/watch?v=$VIDEO"
+          ls -la
+          head -c 600 subs.ka.json3 || true
+      - name: youtube-transcript-api
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import os
+          from youtube_transcript_api import YouTubeTranscriptApi
+          t = YouTubeTranscriptApi().fetch(os.environ["VIDEO"], languages=["ka"])
+          lines = [f"{int(s.start)//60}:{int(s.start)%60:02d} {s.text}" for s in t]
+          print(len(lines), "lines")
+          print("\n".join(lines[:5]))
+          print("...")
+          print("\n".join(lines[-5:]))
+          PY
