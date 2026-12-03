@@ -2,7 +2,7 @@
 type: memory
 status: active
 created: 2026-11-09
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [memory, log]
 ---
 # Changelog
@@ -10,6 +10,7 @@ tags: [memory, log]
 Newest first. One line per event: what changed, and a link.
 
 ## 2026-12
+- **2026-12-03** Winter product test: research on China-made products to sell in Georgia this winter; recommended first test is ski goggles + balaclavas by air (about $400), gifts for February and March by truck next; New Year decor and hand warmers ruled out. Plan https://claude.ai/artifact/WiBmqFQmpUvpAwhAfQWupc, waiting for Gigi. [[Winter product test]]
 - **2026-12-01** Client acquisition: shortlist of seven proven business models to copy, ranked for Gigi; top pick is website renewal with a monthly care plan plus AI review-reply and missed-call add-ons. [[Client acquisition]]
 - **2026-12-01** PvP Record Book: Gigi named the champions of the three one-on-one seasons; the seasons archive (champion cards and the champion's path in each bracket), the home page and the duo profile now show them. Screens delivered. [[PvP Record Book]]
 - **2026-12-01** PvP Record Book: site round 2 on Gigi's feedback. Cards first: the home page shows the next card with all its battles, ticket prices, a QR code and a redirect page to the ticket seller; the old seasons move to an archive page with who won; the record book counts only card battles with the league's own ranks, and the made-up ratings are gone. Checked at desktop and phone width; screens delivered for review. [[PvP Record Book]], [[ADR-0040 PvP record book counts only card battles]]
